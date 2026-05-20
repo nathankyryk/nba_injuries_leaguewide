@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nba-injury-analysis"
+version = "0.1.0"
+description = "League-pooled next-game injury risk (XGB) + static 30-team dashboard; eval and docs are league-first"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0.0",
+  "scikit-learn>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "matplotlib>=3.7.0",
+]
+dashboard = [
+  "nba_api>=1.4.1",
+  "xgboost>=2.0.0",
+  "nbainjuries>=1.1.0",
+]
+
+[project.scripts]
+nba-injury = "nba_injury_analysis.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

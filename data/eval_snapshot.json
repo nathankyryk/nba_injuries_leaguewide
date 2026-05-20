@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "split": "Pooled canonical teams (30 teams, 2023-24) - 25 percent chronological tail per source_team (train on earlier 75 percent only).",
+    "generated_note": "Rebuild: python -m nba_injury_analysis.cli eval-report --json-out reports/last_eval.json && python scripts/rebuild_eval_snapshot.py --in-json reports/last_eval.json",
+    "train_n": 35110,
+    "test_n": 11156
+  },
+  "pooled_league_dashboard_xgb_tail25pct": {
+    "train_n": 35110,
+    "test_n": 11156,
+    "rows": [
+      {
+        "name": "baseline_always_zero",
+        "n": 11156.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.20285048404446038,
+        "brier": 0.2028500783444923,
+        "brier_skill_score": -0.2544672987805012,
+        "log_loss": 2.8024838011543203,
+        "ece_10": 0.20284948404446038,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": null,
+        "recall_at_30pct": 0.0,
+        "alert_rate_at_30pct": 0.0
+      },
+      {
+        "name": "baseline_prevalence_train",
+        "n": 11156.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.20285048404446038,
+        "brier": 0.16669181300218494,
+        "brier_skill_score": -0.030857025505077962,
+        "log_loss": 0.5234786425337042,
+        "ece_10": 0.07063743932785538,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": null,
+        "recall_at_30pct": 0.0,
+        "alert_rate_at_30pct": 0.0
+      },
+      {
+        "name": "baseline_current_listing",
+        "n": 11156.0,
+        "roc_auc": 0.904974265906658,
+        "pr_auc": 0.7610687824503192,
+        "brier": 0.05853340749472535,
+        "brier_skill_score": 0.6380171691941565,
+        "log_loss": 0.8086714680304165,
+        "ece_10": 0.058532524560774485,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": 0.8645833333333334,
+        "recall_at_30pct": 0.8435704816615113,
+        "alert_rate_at_30pct": 0.1979204015776264
+      },
+      {
+        "name": "baseline_roll5_prior_injury_rate",
+        "n": 11156.0,
+        "roc_auc": 0.8656606240073532,
+        "pr_auc": 0.7069579723512964,
+        "brier": 0.0907600281471264,
+        "brier_skill_score": 0.43872100875597586,
+        "log_loss": 0.8104704077273659,
+        "ece_10": 0.07093856740767299,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": 0.6689967105263158,
+        "recall_at_30pct": 0.7189571365444101,
+        "alert_rate_at_30pct": 0.21799928289709572
+      },
+      {
+        "name": "model_injury_risk_score",
+        "n": 11156.0,
+        "roc_auc": 0.9500744079747341,
+        "pr_auc": 0.9022668509364459,
+        "brier": 0.06470192515725962,
+        "brier_skill_score": 0.5998697661822745,
+        "log_loss": 0.2470336508640919,
+        "ece_10": 0.10813659674702726,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": 0.6624668435013262,
+        "recall_at_30pct": 0.8828988068935042,
+        "alert_rate_at_30pct": 0.27034779490856936
+      },
+      {
+        "name": "model_injury_risk_score_calibrated",
+        "n": 11156.0,
+        "roc_auc": 0.9494180058603144,
+        "pr_auc": 0.8890384754848737,
+        "brier": 0.045661297887008,
+        "brier_skill_score": 0.7176209864614924,
+        "log_loss": 0.1800973498822536,
+        "ece_10": 0.01433141913814931,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": 0.8968481375358166,
+        "recall_at_30pct": 0.8298718515245249,
+        "alert_rate_at_30pct": 0.18770168519182504
+      },
+      {
+        "name": "model_injury_risk_score_stacked",
+        "n": 11156.0,
+        "roc_auc": 0.952532561843042,
+        "pr_auc": 0.9029086459692814,
+        "brier": 0.04495616301745608,
+        "brier_skill_score": 0.7219816879327559,
+        "log_loss": 0.17919549151764866,
+        "ece_10": 0.012371780067810917,
+        "prevalence": 0.20285048404446038,
+        "precision_at_30pct": 0.8992840095465394,
+        "recall_at_30pct": 0.8325231992929739,
+        "alert_rate_at_30pct": 0.18779132305485838
+      }
+    ]
+  },
+  "logistic_same_features_tail25pct": {
+    "name": "model_logistic_balanced",
+    "n": 11156.0,
+    "roc_auc": 0.9314486625719962,
+    "pr_auc": 0.809895158272529,
+    "brier": 0.06962947509428416,
+    "brier_skill_score": 0.5693967670611824,
+    "log_loss": 0.29063953985443136,
+    "ece_10": 0.11440763321326156,
+    "prevalence": 0.20285048404446038,
+    "precision_at_30pct": 0.6774523160762943,
+    "recall_at_30pct": 0.8789217852408308,
+    "alert_rate_at_30pct": 0.2631767658659018
+  },
+  "reliability_bins_tail25pct": [
+    {
+      "bin": 1,
+      "n": 1115.0,
+      "mean_pred": 0.0025934909373522244,
+      "obs_rate": 0.008968609865470852
+    },
+    {
+      "bin": 2,
+      "n": 1116.0,
+      "mean_pred": 0.004794234488790314,
+      "obs_rate": 0.005376344086021506
+    },
+    {
+      "bin": 3,
+      "n": 1115.0,
+      "mean_pred": 0.010999796543721393,
+      "obs_rate": 0.014349775784753363
+    },
+    {
+      "bin": 4,
+      "n": 1116.0,
+      "mean_pred": 0.020500246911079333,
+      "obs_rate": 0.03046594982078853
+    },
+    {
+      "bin": 5,
+      "n": 1116.0,
+      "mean_pred": 0.029064133122403135,
+      "obs_rate": 0.03494623655913978
+    },
+    {
+      "bin": 6,
+      "n": 1115.0,
+      "mean_pred": 0.04545454680919647,
+      "obs_rate": 0.05560538116591928
+    },
+    {
+      "bin": 7,
+      "n": 1116.0,
+      "mean_pred": 0.0572274876157603,
+      "obs_rate": 0.06810035842293907
+    },
+    {
+      "bin": 8,
+      "n": 1115.0,
+      "mean_pred": 0.07162467822298875,
+      "obs_rate": 0.10493273542600896
+    },
+    {
+      "bin": 9,
+      "n": 1116.0,
+      "mean_pred": 0.6835073257552787,
+      "obs_rate": 0.7258064516129032
+    },
+    {
+      "bin": 10,
+      "n": 1116.0,
+      "mean_pred": 0.9624503328061018,
+      "obs_rate": 0.9793906810035843
+    }
+  ],
+  "multi_horizon_tail25pct": {
+    "next_3game_injury": {
+      "name": "xgb_next_3game_injury",
+      "n": 11156.0,
+      "roc_auc": 0.9035667841247783,
+      "pr_auc": 0.8434933946227607,
+      "brier": 0.11511962188314881,
+      "brier_skill_score": 0.39943421831774273,
+      "log_loss": 0.3705797364174444,
+      "ece_10": 0.14319822105437827,
+      "prevalence": 0.2585155969881678,
+      "precision_at_30pct": 0.4067923399162178,
+      "recall_at_30pct": 0.9427877947295423,
+      "alert_rate_at_30pct": 0.5991394765148799,
+      "roc_auc_ci_lo": 0.8969364931796233,
+      "roc_auc_ci_hi": 0.9104048087853792,
+      "pr_auc_ci_lo": 0.8327252339820095,
+      "pr_auc_ci_hi": 0.8551074595264634,
+      "brier_ci_lo": 0.11216007481032415,
+      "brier_ci_hi": 0.11808151696858557,
+      "log_loss_ci_lo": 0.36159418596857534,
+      "log_loss_ci_hi": 0.3792850954674705,
+      "n_boot_effective": 1000.0
+    },
+    "next_7game_injury": {
+      "name": "xgb_next_7game_injury",
+      "n": 11156.0,
+      "roc_auc": 0.8664191660363245,
+      "pr_auc": 0.8180848445690518,
+      "brier": 0.1473871794889925,
+      "brier_skill_score": 0.3376753603646383,
+      "log_loss": 0.443435016650658,
+      "ece_10": 0.12552693590766245,
+      "prevalence": 0.3342595912513446,
+      "precision_at_30pct": 0.4764305177111717,
+      "recall_at_30pct": 0.9377849289353715,
+      "alert_rate_at_30pct": 0.6579419146647544,
+      "roc_auc_ci_lo": 0.8589457023603032,
+      "roc_auc_ci_hi": 0.8736212369334895,
+      "pr_auc_ci_lo": 0.8075727026911931,
+      "pr_auc_ci_hi": 0.8290694145076539,
+      "brier_ci_lo": 0.1440104811693025,
+      "brier_ci_hi": 0.15071878543979725,
+      "log_loss_ci_lo": 0.4343230274760185,
+      "log_loss_ci_hi": 0.45268090868936234,
+      "n_boot_effective": 1000.0
+    }
+  },
+  "stacked_meta_logistic_coefs": {
+    "xgb_calibrated_score": 5.990834017366493,
+    "current_listing_flag": 0.3032575750198158,
+    "roll5_prior_injury_rate": 1.244911020090505
+  },
+  "stacked_meta_logistic_intercept": -3.758520833698856,
+  "calibrated_xgb_confusion_at_30pct": null,
+  "baseline_listing_confusion_at_50pct": null
+}
