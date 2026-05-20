@@ -6,6 +6,8 @@ Personal portfolio project. Public game logs and pregame injury reports are comb
 
 > Not medical advice, not betting advice, not an official league product.
 
+[Static dashboard](https://nathankyryk.github.io/nba_injuries_leaguewide/)
+
 ---
 
 ## At a glance
